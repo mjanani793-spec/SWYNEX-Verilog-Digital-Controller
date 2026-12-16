@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal operation,1,Pending,Pending,T01_normal_operation.png
+T02,Unknown input condition,X,Pending,Pending,T02_unknown_input.png
+T03,Reset active,0,Pending,Pending,T03_reset_operation.png
