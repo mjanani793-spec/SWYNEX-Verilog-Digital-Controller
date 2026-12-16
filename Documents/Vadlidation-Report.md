@@ -6,62 +6,67 @@ SWYNEX Digital Controller – Verilog Implementation
 
 Objective
 
-The objective of this validation is to verify the functional correctness of the synthesizable Verilog digital controller using simulation.
+The objective of this validation is to verify the functional correctness of the synthesizable Verilog digital controller using Verilog simulation.
 
 Design Under Test
 
-The controller uses the following Boolean expression:
+The controller is implemented using the following Boolean expression:
 
 "output_y = ~reset & enable & input_a & input_b"
 
-The output is HIGH only when reset is LOW and enable, input_a, and input_b are HIGH.
+The output becomes HIGH only when reset is LOW and all remaining inputs are HIGH.
 
 Validation Environment
 
-- Hardware Description Language: Verilog HDL
-- Code Editor: Visual Studio Code
-- Simulator: Icarus Verilog
-- Waveform Viewer: GTKWave (optional)
+Parameter| Details
+Hardware Description Language| Verilog HDL
+Code Editor| Visual Studio Code
+Simulator| Icarus Verilog
+Waveform Viewer| GTKWave (Optional)
+Design Type| Combinational Logic
 
 Validation Test Cases
 
-Test ID| Test Condition| Expected Output
-T01| Normal operation: reset=0, enable=1, input_a=1, input_b=1| 1
-T02| Missing or unknown input condition| To be determined during simulation
-T03| Constraint violation: reset=1, enable=1, input_a=1, input_b=1| 0
+Test ID| Test Condition| Reset| Enable| Input A| Input B| Expected Output
+T01| Normal operation| 0| 1| 1| 1| 1
+T02| Unknown input condition| 0| 1| X| 1| X
+T03| Reset active| 1| 1| 1| 1| 0
 
 Validation Procedure
 
-- Compile the Verilog design and testbench.
-- Apply the defined input conditions.
-- Run the simulation.
-- Observe the output signal.
-- Compare the observed output with the expected output.
-- Record the results and capture simulation evidence.
+1. Compile the Verilog design and testbench.
+2. Apply the defined input conditions.
+3. Run the simulation.
+4. Observe the output signal.
+5. Compare expected and observed outputs.
+6. Record the results and capture simulation evidence.
 
 Validation Results
 
-Test ID| Expected| Observed| Status| Evidence
+Test ID| Expected Output| Observed Output| Status| Evidence
 T01| 1| Pending| Pending| Pending
-T02| Pending| Pending| Pending| Pending
+T02| X| Pending| Pending| Pending
 T03| 0| Pending| Pending| Pending
 
 Acceptance Criteria
 
-- Verilog source compiles successfully.
-- The controller produces the correct output for valid binary inputs.
-- At least three validation cases are documented.
-- Expected and observed results are recorded.
-- Supporting simulation evidence is included.
+No.| Acceptance Requirement| Status
+1| Verilog source is available| Pending
+2| Design compiles successfully| Pending
+3| Normal operation is verified| Pending
+4| Unknown input condition is verified| Pending
+5| Reset operation is verified| Pending
+6| Simulation evidence is recorded| Pending
 
 Limitations
 
-- This validation is based on simulation.
-- No physical FPGA or ASIC implementation is performed.
-- Unknown input behaviour is evaluated separately and is not treated as a normal binary operating condition.
+- This project is based on digital logic simulation.
+- No physical FPGA or ASIC implementation is included.
+- The design uses single-bit digital inputs.
+- Unknown input behaviour is evaluated through simulation and is not a separate hardware fault-detection feature.
 
 Conclusion
 
-The validation report will be finalized after completing Verilog simulation, comparing the expected and observed outputs, and collecting supporting evidence.
+The validation report will be finalized after completing Verilog simulation, comparing expected and observed outputs, and collecting supporting evidence.
 
-Current Status: Validation pending.
+Current Status: Validation in progress.
