@@ -1,0 +1,21 @@
+SWYNEX TECHNOLOGIES
+VLSI DESIGN INTERNSHIP
+TASK 2 - WRITE VERILOG
+
+Project: Digital Controller
+Design: Combinational Logic
+Simulator: Icarus Verilog
+
+Simulation Test Cases:
+T01 - Normal Operation
+T02 - Unknown Input Condition
+T03 - Reset Active
+
+Simulation Status: Pending
+
+Note:
+Actual simulator output will be recorded here
+after compiling and running the Verilog testbench.
+
+Expected Boolean Expression:
+output_y = ~reset & enable & input_a & input_b
